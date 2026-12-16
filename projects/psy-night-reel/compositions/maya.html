@@ -1,0 +1,251 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "PF Italic";
+      src: url("assets/fonts/playfair-400i.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 400;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      color: #fbe7cf;
+    }
+    #maya-plane,
+    #maya-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #maya-cam {
+      transform-origin: 50% 46%;
+    }
+    .maya-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .maya-img {
+      position: absolute;
+      display: block;
+    }
+    .maya-ltr {
+      position: absolute;
+      filter: drop-shadow(0 6px 0 rgba(60, 6, 6, 0.55));
+    }
+    .maya-ltr img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #maya-presents {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 214px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+    }
+    .maya-rule {
+      position: absolute;
+      height: 2px;
+      background: #fbe7cf;
+      opacity: 0.85;
+    }
+    #maya-divider {
+      position: absolute;
+      left: 535px;
+      top: 92px;
+      width: 2px;
+      height: 84px;
+      background: #fbe7cf;
+      opacity: 0.8;
+      transform-origin: 50% 50%;
+    }
+    .maya-sq {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #fbe7cf;
+    }
+    #maya-info {
+      position: absolute;
+      left: 60px;
+      top: 1262px;
+      width: 420px;
+    }
+    .maya-kick {
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .maya-kick.big {
+      font-size: 40px;
+      font-weight: 600;
+    }
+    .maya-sub {
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    #maya-line {
+      width: 72px;
+      height: 2px;
+      background: #fbe7cf;
+      margin: 26px 0 26px;
+      transform-origin: 0 50%;
+    }
+    .maya-it {
+      font-family: "PF Italic", serif;
+      font-style: italic;
+      font-size: 31px;
+      line-height: 1.42;
+    }
+    .maya-small {
+      font-size: 28px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    #maya-small-wrap {
+      margin-top: 44px;
+    }
+    #maya-icon {
+      position: absolute;
+      left: 950px;
+      top: 1650px;
+      width: 76px;
+      height: 64px;
+    }
+    #maya-star {
+      position: absolute;
+      left: 842px;
+      top: 316px;
+      width: 96px;
+      height: 96px;
+    }
+  </style>
+  <div id="root" data-composition-id="maya" data-width="1080" data-height="1920">
+    <div id="maya-plane">
+      <div id="maya-cam">
+        <div id="maya-back" class="maya-layer" data-layout-ignore>
+          <img id="maya-scape" class="maya-img" src="assets/layers/maya-scape.png" alt="" style="left: 6px; top: 251px; width: 1068px; height: 1349px" />
+          
+        </div>
+        <div id="maya-front" class="maya-layer" data-layout-ignore>
+          <img id="maya-person" class="maya-img" src="assets/layers/maya-person.png" alt="Maya Magic, DJ and producer" style="left: 88px; top: 559px; width: 992px; height: 1474px" />
+          <img id="maya-ground" class="maya-img" src="assets/layers/maya-ground.png" alt="" style="left: 6px; top: 1561px; width: 1068px; height: 487px" />
+        </div>
+        <div id="maya-title" class="maya-layer" data-layout-ignore>
+          <div id="maya-t00" class="maya-ltr" style="left: 215px; top: 296px; width: 266px; height: 247px"><img src="assets/layers/maya-t00.png" alt="" /></div>
+          <div id="maya-t01" class="maya-ltr" style="left: 465px; top: 293px; width: 148px; height: 171px"><img src="assets/layers/maya-t01.png" alt="" /></div>
+          <div id="maya-t02" class="maya-ltr" style="left: 568px; top: 284px; width: 151px; height: 168px"><img src="assets/layers/maya-t02.png" alt="" /></div>
+          <div id="maya-t03" class="maya-ltr" style="left: 678px; top: 291px; width: 175px; height: 152px"><img src="assets/layers/maya-t03.png" alt="" /></div>
+          <div id="maya-t04" class="maya-ltr" style="left: 235px; top: 469px; width: 279px; height: 288px"><img src="assets/layers/maya-t04.png" alt="" /></div>
+          <div id="maya-t05" class="maya-ltr" style="left: 493px; top: 462px; width: 156px; height: 172px"><img src="assets/layers/maya-t05.png" alt="" /></div>
+          <div id="maya-t06" class="maya-ltr" style="left: 629px; top: 435px; width: 148px; height: 187px"><img src="assets/layers/maya-t06.png" alt="" /></div>
+          <div id="maya-t07" class="maya-ltr" style="left: 752px; top: 441px; width: 85px; height: 216px"><img src="assets/layers/maya-t07.png" alt="" /></div>
+          <div id="maya-t08" class="maya-ltr" style="left: 819px; top: 446px; width: 191px; height: 282px"><img src="assets/layers/maya-t08.png" alt="" /></div>
+          <svg id="maya-star" viewBox="0 0 96 96" data-layout-ignore><g fill="none" stroke="#fbe7cf" stroke-width="2.4"><path d="M48 6 C50 36, 60 46, 90 48 C60 50, 50 60, 48 90 C46 60, 36 50, 6 48 C36 46, 46 36, 48 6 Z" fill="rgba(251,231,207,0.08)"/></g><circle cx="48" cy="48" r="3" fill="#fbe7cf"/></svg>
+        </div>
+      </div>
+
+      <div id="maya-header" class="maya-layer" data-layout-allow-overflow>
+        <img id="maya-ignis" class="maya-img" src="assets/layers/logo-ignis.png" alt="ignis cocktails &amp; more" style="left: 243px; top: 55px; width: 240px; height: 131px" />
+        <div id="maya-divider"></div>
+        <img id="maya-sterling" class="maya-img" src="assets/layers/logo-sterling.png" alt="Sterling" style="left: 602px; top: 32px; width: 222px; height: 147px" />
+        <div id="maya-presents">PRESENTS</div>
+        <div id="maya-rule-l" class="maya-rule" style="left: 311px; top: 228px; width: 92px; transform-origin: 100% 50%"></div>
+        <div id="maya-rule-r" class="maya-rule" style="left: 676px; top: 228px; width: 92px; transform-origin: 0 50%"></div>
+        <div id="maya-sq1" class="maya-sq" style="left: 1004px; top: 50px"></div>
+        <div id="maya-sq2" class="maya-sq" style="left: 72px; top: 1760px"></div>
+      </div>
+
+      <div id="maya-info">
+        <div class="maya-row maya-kick">DJ / PRODUCER</div>
+        <div id="maya-line"></div>
+        <div class="maya-it">House Grooves,</div>
+        <div class="maya-it">Techno Beats,</div>
+        <div class="maya-it">International Pop</div>
+        <div id="maya-small-wrap">
+          <div class="maya-small">Electronic Music</div>
+          <div class="maya-small">&amp; Ecstatic Journeys</div>
+        </div>
+      </div>
+      <div id="maya-icon" data-layout-allow-overflow><svg viewBox="0 0 76 64" width="76" height="64"><g fill="none" stroke="#fbe7cf" stroke-width="5" stroke-linecap="round"><path class="maya-wv" d="M6 14 C16 4, 26 24, 38 14 S60 4, 70 14"/><path class="maya-wv" d="M6 32 C16 22, 26 42, 38 32 S60 22, 70 32"/><path class="maya-wv" d="M6 50 C16 40, 26 60, 38 50 S60 40, 70 50"/></g></svg></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = "maya";
+      const $ = (s) => "#" + P + "-" + s;
+      const tl = gsap.timeline({ paused: true });
+      const END = 6.8;
+      const IN = false; // entering mid-flight (cut-the-curve) or straight from the hook frame
+
+      // ---- Camera with intent: a slow push into the artist, layers at different depths.
+      tl.fromTo($("cam"), { scale: 1 }, { scale: 1.045, duration: END, ease: "sine.inOut" }, 0);
+      tl.fromTo($("back"), { x: -26 }, { x: 22, duration: END, ease: "none" }, 0);
+      tl.fromTo($("title"), { y: 10 }, { y: -14, duration: END, ease: "none" }, 0);
+
+      // ---- Seam entry: the whole card arrives from the right, already moving.
+      if (IN) {
+        tl.fromTo($("plane"), { x: 300, opacity: 0, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.62, ease: "power4.out" }, 0);
+        tl.to($("plane"), { opacity: 1, duration: 0.1, ease: "none" }, 0);
+      }
+
+      // ---- Landscape: torn-paper mountains slide in from the sides.
+      tl.fromTo($("scape"), { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0);
+      
+
+      // ---- Front plane: the artist and the foreground ground rise together.
+      tl.fromTo($("front"), { y: 420 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0);
+      tl.fromTo($("person"), { scale: 1.06, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.9, ease: "power3.out" }, 0);
+
+      // ---- Header: logos drop in, divider grows, PRESENTS opens out.
+      tl.fromTo($("ignis"), { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.25);
+      tl.fromTo($("divider"), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power3.out" }, 0.35);
+      tl.fromTo($("sterling"), { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.4);
+      tl.fromTo($("presents"), { opacity: 0, scaleX: 1.6 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.55);
+      tl.fromTo([$("rule-l"), $("rule-r")], { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0.7);
+      tl.fromTo("." + P + "-sq", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.7)", stagger: 0.12 }, 0.9);
+
+      // ---- Title: letters waterfall in, each with its own spin.
+      const L = gsap.utils.toArray("." + P + "-ltr");
+      L.forEach((el, i) => {
+        const at = 0.45 + (i < 4 ? i * 0.07 : 0.32 + (i - 4) * 0.07);
+        const rot = i % 2 ? 14 : -12;
+        tl.fromTo(el, { y: -160, x: 0, rotation: rot, scale: 1.35, opacity: 0 }, { y: 0, x: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }, at);
+      });
+      tl.fromTo("#maya-star", { scale: 0, rotation: -180, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.6)" }, 1.25);
+      tl.to("#maya-star", { rotation: 90, duration: 5.2, ease: "none" }, 1.95);
+      tl.to("#maya-star", { scale: 1.35, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 4.3);
+
+      // ---- Info column waterfall.
+      tl.fromTo("." + P + "-row", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.12 }, 2.1);
+      tl.fromTo($("line"), { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 2.35);
+      tl.fromTo("." + P + "-it", { x: -40, opacity: 0, filter: "blur(6px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out", stagger: 0.16 }, 2.55);
+      tl.fromTo("." + P + "-small", { y: 24, opacity: 0 }, { y: 0, opacity: 0.92, duration: 0.5, ease: "power3.out", stagger: 0.14 }, 3.25);
+      tl.fromTo(".maya-wv", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", stagger: 0.1 }, 3.5);
+      tl.to(".maya-wv", { x: 8, duration: 0.5, ease: "sine.inOut", stagger: 0.08, yoyo: true, repeat: 3 }, 4.2);
+
+      // ---- The beat: a dance step. Maya sways, the title ripples with her, the star flashes.
+      const B = 4.3;
+      tl.to($("person"), { rotation: -2.2, x: -10, duration: 0.3, ease: "power2.out", transformOrigin: "50% 100%" }, B);
+      tl.to($("person"), { rotation: 0, x: 0, duration: 0.6, ease: "back.out(1.8)" }, B + 0.3);
+      L.forEach((el, i) => {
+        tl.to(el, { y: -26, rotation: i % 2 ? 4 : -4, duration: 0.22, ease: "power2.out" }, B + i * 0.05);
+        tl.to(el, { y: 0, rotation: 0, duration: 0.42, ease: "back.out(2)" }, B + 0.22 + i * 0.05);
+      });
+
+      // ---- Seam exit: the card swipes left, still accelerating at the cut.
+      tl.to($("plane"), { x: -300, filter: "blur(14px)", duration: 0.46, ease: "power4.in" }, END - 0.46);
+      tl.to($("plane"), { opacity: 0, duration: 0.12, ease: "none" }, END - 0.12);
+
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,229 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "PF Italic";
+      src: url("assets/fonts/playfair-400i.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 400;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      color: #fbe7cf;
+    }
+    #%%P%%-plane,
+    #%%P%%-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #%%P%%-cam {
+      transform-origin: 50% 46%;
+    }
+    .%%P%%-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .%%P%%-img {
+      position: absolute;
+      display: block;
+    }
+    .%%P%%-ltr {
+      position: absolute;
+      filter: drop-shadow(0 6px 0 rgba(60, 6, 6, 0.55));
+    }
+    .%%P%%-ltr img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #%%P%%-presents {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 214px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+    }
+    .%%P%%-rule {
+      position: absolute;
+      height: 2px;
+      background: #fbe7cf;
+      opacity: 0.85;
+    }
+    #%%P%%-divider {
+      position: absolute;
+      left: 535px;
+      top: 92px;
+      width: 2px;
+      height: 84px;
+      background: #fbe7cf;
+      opacity: 0.8;
+      transform-origin: 50% 50%;
+    }
+    .%%P%%-sq {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #fbe7cf;
+    }
+    #%%P%%-info {
+      position: absolute;
+      left: 60px;
+      top: 1262px;
+      width: 420px;
+    }
+    .%%P%%-kick {
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .%%P%%-kick.big {
+      font-size: 40px;
+      font-weight: 600;
+    }
+    .%%P%%-sub {
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    #%%P%%-line {
+      width: 72px;
+      height: 2px;
+      background: #fbe7cf;
+      margin: 26px 0 26px;
+      transform-origin: 0 50%;
+    }
+    .%%P%%-it {
+      font-family: "PF Italic", serif;
+      font-style: italic;
+      font-size: %%ITSIZE%%px;
+      line-height: 1.42;
+    }
+    .%%P%%-small {
+      font-size: 28px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    #%%P%%-small-wrap {
+      margin-top: 44px;
+    }
+    #%%P%%-icon {
+      position: absolute;
+      left: 950px;
+      top: 1650px;
+      width: 76px;
+      height: 64px;
+    }
+    #%%P%%-star {
+      position: absolute;
+      left: 842px;
+      top: 316px;
+      width: 96px;
+      height: 96px;
+    }
+  </style>
+  <div id="root" data-composition-id="%%P%%" data-width="1080" data-height="1920">
+    <div id="%%P%%-plane">
+      <div id="%%P%%-cam">
+        <div id="%%P%%-back" class="%%P%%-layer" data-layout-ignore>
+          <img id="%%P%%-scape" class="%%P%%-img" src="assets/layers/%%P%%-scape.png" alt="" style="%%SCAPE%%" />
+          %%PEAK%%
+        </div>
+        <div id="%%P%%-front" class="%%P%%-layer" data-layout-ignore>
+          <img id="%%P%%-person" class="%%P%%-img" src="assets/layers/%%P%%-person.png" alt="%%ALT%%" style="%%PERSON%%" />
+          <img id="%%P%%-ground" class="%%P%%-img" src="assets/layers/%%P%%-ground.png" alt="" style="%%GROUND%%" />
+        </div>
+        <div id="%%P%%-title" class="%%P%%-layer" data-layout-ignore>%%LETTERS%%
+          %%STAR%%
+        </div>
+      </div>
+
+      <div id="%%P%%-header" class="%%P%%-layer" data-layout-allow-overflow>
+        <img id="%%P%%-ignis" class="%%P%%-img" src="assets/layers/logo-ignis.png" alt="ignis cocktails &amp; more" style="%%IGNIS%%" />
+        <div id="%%P%%-divider"></div>
+        <img id="%%P%%-sterling" class="%%P%%-img" src="assets/layers/logo-sterling.png" alt="Sterling" style="%%STERLING%%" />
+        <div id="%%P%%-presents">PRESENTS</div>
+        <div id="%%P%%-rule-l" class="%%P%%-rule" style="left: 311px; top: 228px; width: 92px; transform-origin: 100% 50%"></div>
+        <div id="%%P%%-rule-r" class="%%P%%-rule" style="left: 676px; top: 228px; width: 92px; transform-origin: 0 50%"></div>
+        <div id="%%P%%-sq1" class="%%P%%-sq" style="left: 1004px; top: 50px"></div>
+        %%SQ2%%
+      </div>
+
+      <div id="%%P%%-info">%%INFO%%
+      </div>
+      <div id="%%P%%-icon" data-layout-allow-overflow>%%ICON%%</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = "%%P%%";
+      const $ = (s) => "#" + P + "-" + s;
+      const tl = gsap.timeline({ paused: true });
+      const END = 6.8;
+      const IN = %%IN%%; // entering mid-flight (cut-the-curve) or straight from the hook frame
+
+      // ---- Camera with intent: a slow push into the artist, layers at different depths.
+      tl.fromTo($("cam"), { scale: 1 }, { scale: 1.045, duration: END, ease: "sine.inOut" }, 0);
+      tl.fromTo($("back"), { x: -26 }, { x: 22, duration: END, ease: "none" }, 0);
+      tl.fromTo($("title"), { y: 10 }, { y: -14, duration: END, ease: "none" }, 0);
+
+      // ---- Seam entry: the whole card arrives from the right, already moving.
+      if (IN) {
+        tl.fromTo($("plane"), { x: 300, opacity: 0, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.62, ease: "power4.out" }, 0);
+        tl.to($("plane"), { opacity: 1, duration: 0.1, ease: "none" }, 0);
+      }
+
+      // ---- Landscape: torn-paper mountains slide in from the sides.
+      tl.fromTo($("scape"), { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0);
+      %%PEAKTW%%
+
+      // ---- Front plane: the artist and the foreground ground rise together.
+      tl.fromTo($("front"), { y: %%RISE%% }, { y: 0, duration: 0.9, ease: "power3.out" }, %%FRONTAT%%);
+      tl.fromTo($("person"), { scale: %%PSCALE%%, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.9, ease: "power3.out" }, %%FRONTAT%%);
+
+      // ---- Header: logos drop in, divider grows, PRESENTS opens out.
+      tl.fromTo($("ignis"), { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.25);
+      tl.fromTo($("divider"), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power3.out" }, 0.35);
+      tl.fromTo($("sterling"), { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.4);
+      tl.fromTo($("presents"), { opacity: 0, scaleX: 1.6 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.55);
+      tl.fromTo([$("rule-l"), $("rule-r")], { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0.7);
+      tl.fromTo("." + P + "-sq", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.7)", stagger: 0.12 }, 0.9);
+
+      // ---- Title: letters waterfall in, each with its own spin.
+      const L = gsap.utils.toArray("." + P + "-ltr");
+      L.forEach((el, i) => {
+        const at = %%LTR_AT%%;
+        const rot = i % 2 ? 14 : -12;
+        tl.fromTo(el, %%LTR_FROM%%, { y: 0, x: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }, at);
+      });
+      %%STARTW%%
+
+      // ---- Info column waterfall.
+      tl.fromTo("." + P + "-row", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.12 }, 2.1);
+      tl.fromTo($("line"), { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 2.35);
+      tl.fromTo("." + P + "-it", { x: -40, opacity: 0, filter: "blur(6px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out", stagger: 0.16 }, 2.55);
+      tl.fromTo("." + P + "-small", { y: 24, opacity: 0 }, { y: 0, opacity: 0.92, duration: 0.5, ease: "power3.out", stagger: 0.14 }, 3.25);
+      %%ICONTW%%
+
+      // ---- The beat: %%BEATNOTE%%
+      const B = %%BEAT%%;
+      %%BEATTW%%
+      L.forEach((el, i) => {
+        tl.to(el, { y: -26, rotation: i % 2 ? 4 : -4, duration: 0.22, ease: "power2.out" }, B + i * 0.05);
+        tl.to(el, { y: 0, rotation: 0, duration: 0.42, ease: "back.out(2)" }, B + 0.22 + i * 0.05);
+      });
+
+      // ---- Seam exit: the card swipes left, still accelerating at the cut.
+      tl.to($("plane"), { x: -300, filter: "blur(14px)", duration: 0.46, ease: "power4.in" }, END - 0.46);
+      tl.to($("plane"), { opacity: 0, duration: 0.12, ease: "none" }, END - 0.12);
+
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>
