@@ -1,0 +1,253 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "PF Italic";
+      src: url("assets/fonts/playfair-400i.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 400;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      color: #fbe7cf;
+    }
+    #psilo-plane,
+    #psilo-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #psilo-cam {
+      transform-origin: 50% 46%;
+    }
+    .psilo-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .psilo-img {
+      position: absolute;
+      display: block;
+    }
+    .psilo-ltr {
+      position: absolute;
+      filter: drop-shadow(0 6px 0 rgba(60, 6, 6, 0.55));
+    }
+    .psilo-ltr img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #psilo-presents {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 214px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+    }
+    .psilo-rule {
+      position: absolute;
+      height: 2px;
+      background: #fbe7cf;
+      opacity: 0.85;
+    }
+    #psilo-divider {
+      position: absolute;
+      left: 535px;
+      top: 92px;
+      width: 2px;
+      height: 84px;
+      background: #fbe7cf;
+      opacity: 0.8;
+      transform-origin: 50% 50%;
+    }
+    .psilo-sq {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #fbe7cf;
+    }
+    #psilo-info {
+      position: absolute;
+      left: 60px;
+      top: 1262px;
+      width: 420px;
+    }
+    .psilo-kick {
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .psilo-kick.big {
+      font-size: 40px;
+      font-weight: 600;
+    }
+    .psilo-sub {
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    #psilo-line {
+      width: 72px;
+      height: 2px;
+      background: #fbe7cf;
+      margin: 26px 0 26px;
+      transform-origin: 0 50%;
+    }
+    .psilo-it {
+      font-family: "PF Italic", serif;
+      font-style: italic;
+      font-size: 28px;
+      line-height: 1.42;
+    }
+    .psilo-small {
+      font-size: 28px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    #psilo-small-wrap {
+      margin-top: 44px;
+    }
+    #psilo-icon {
+      position: absolute;
+      left: 950px;
+      top: 1650px;
+      width: 76px;
+      height: 64px;
+    }
+    #psilo-star {
+      position: absolute;
+      left: 842px;
+      top: 316px;
+      width: 96px;
+      height: 96px;
+    }
+  </style>
+  <div id="root" data-composition-id="psilo" data-width="1080" data-height="1920">
+    <div id="psilo-plane">
+      <div id="psilo-cam">
+        <div id="psilo-back" class="psilo-layer" data-layout-ignore>
+          <img id="psilo-scape" class="psilo-img" src="assets/layers/psilo-scape.png" alt="" style="left: 6px; top: 250px; width: 1068px; height: 1349px" />
+          <img id="psilo-peak" class="psilo-img" src="assets/layers/psilo-peak.png" alt="" style="left: 916px; top: 161px; width: 158px; height: 155px" />
+        </div>
+        <div id="psilo-front" class="psilo-layer" data-layout-ignore>
+          <img id="psilo-person" class="psilo-img" src="assets/layers/psilo-person.png" alt="Psilosimon pointing at the camera" style="left: 171px; top: 583px; width: 887px; height: 1331px" />
+          <img id="psilo-ground" class="psilo-img" src="assets/layers/psilo-ground.png" alt="" style="left: 6px; top: 1609px; width: 1068px; height: 430px" />
+        </div>
+        <div id="psilo-title" class="psilo-layer" data-layout-ignore>
+          <div id="psilo-t00" class="psilo-ltr" style="left: 65px; top: 341px; width: 150px; height: 368px"><img src="assets/layers/psilo-t00.png" alt="" /></div>
+          <div id="psilo-t01" class="psilo-ltr" style="left: 174px; top: 365px; width: 149px; height: 264px"><img src="assets/layers/psilo-t01.png" alt="" /></div>
+          <div id="psilo-t02" class="psilo-ltr" style="left: 311px; top: 367px; width: 61px; height: 220px"><img src="assets/layers/psilo-t02.png" alt="" /></div>
+          <div id="psilo-t03" class="psilo-ltr" style="left: 360px; top: 282px; width: 91px; height: 273px"><img src="assets/layers/psilo-t03.png" alt="" /></div>
+          <div id="psilo-t04" class="psilo-ltr" style="left: 431px; top: 309px; width: 118px; height: 206px"><img src="assets/layers/psilo-t04.png" alt="" /></div>
+          <div id="psilo-t05" class="psilo-ltr" style="left: 535px; top: 292px; width: 111px; height: 226px"><img src="assets/layers/psilo-t05.png" alt="" /></div>
+          <div id="psilo-t06" class="psilo-ltr" style="left: 634px; top: 329px; width: 51px; height: 202px"><img src="assets/layers/psilo-t06.png" alt="" /></div>
+          <div id="psilo-t07" class="psilo-ltr" style="left: 673px; top: 315px; width: 147px; height: 288px"><img src="assets/layers/psilo-t07.png" alt="" /></div>
+          <div id="psilo-t08" class="psilo-ltr" style="left: 808px; top: 353px; width: 114px; height: 270px"><img src="assets/layers/psilo-t08.png" alt="" /></div>
+          <div id="psilo-t09" class="psilo-ltr" style="left: 893px; top: 389px; width: 154px; height: 340px"><img src="assets/layers/psilo-t09.png" alt="" /></div>
+          
+        </div>
+      </div>
+
+      <div id="psilo-header" class="psilo-layer" data-layout-allow-overflow>
+        <img id="psilo-ignis" class="psilo-img" src="assets/layers/logo-ignis.png" alt="ignis cocktails &amp; more" style="left: 243px; top: 55px; width: 240px; height: 131px" />
+        <div id="psilo-divider"></div>
+        <img id="psilo-sterling" class="psilo-img" src="assets/layers/logo-sterling.png" alt="Sterling" style="left: 602px; top: 32px; width: 222px; height: 147px" />
+        <div id="psilo-presents">PRESENTS</div>
+        <div id="psilo-rule-l" class="psilo-rule" style="left: 311px; top: 228px; width: 92px; transform-origin: 100% 50%"></div>
+        <div id="psilo-rule-r" class="psilo-rule" style="left: 676px; top: 228px; width: 92px; transform-origin: 0 50%"></div>
+        <div id="psilo-sq1" class="psilo-sq" style="left: 1004px; top: 50px"></div>
+        
+      </div>
+
+      <div id="psilo-info">
+        <div class="psilo-row psilo-kick">01</div>
+        <div class="psilo-row psilo-kick big">PSILOSIMON</div>
+        <div class="psilo-row psilo-sub">Live Experience</div>
+        <div id="psilo-line"></div>
+        <div class="psilo-it">Psychedelic Beats,</div>
+        <div class="psilo-it">Global Grooves,</div>
+        <div class="psilo-it">Conscious Vibes</div>
+        <div id="psilo-small-wrap">
+          <div class="psilo-small">Electronic Music Artist</div>
+          <div class="psilo-small">&amp; Multidimensional Creator</div>
+        </div>
+      </div>
+      <div id="psilo-icon" data-layout-allow-overflow><svg viewBox="0 0 60 60" width="60" height="60"><rect x="2" y="2" width="56" height="56" rx="8" fill="#fbe7cf"/><text x="30" y="44" text-anchor="middle" font-family="EB Garamond, serif" font-size="40" font-weight="700" fill="#5a0d0b">Ψ</text></svg></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = "psilo";
+      const $ = (s) => "#" + P + "-" + s;
+      const tl = gsap.timeline({ paused: true });
+      const END = 6.8;
+      const IN = true; // entering mid-flight (cut-the-curve) or straight from the hook frame
+
+      // ---- Camera with intent: a slow push into the artist, layers at different depths.
+      tl.fromTo($("cam"), { scale: 1 }, { scale: 1.045, duration: END, ease: "sine.inOut" }, 0);
+      tl.fromTo($("back"), { x: -26 }, { x: 22, duration: END, ease: "none" }, 0);
+      tl.fromTo($("title"), { y: 10 }, { y: -14, duration: END, ease: "none" }, 0);
+
+      // ---- Seam entry: the whole card arrives from the right, already moving.
+      if (IN) {
+        tl.fromTo($("plane"), { x: 300, opacity: 0, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.62, ease: "power4.out" }, 0);
+        tl.to($("plane"), { opacity: 1, duration: 0.1, ease: "none" }, 0);
+      }
+
+      // ---- Landscape: torn-paper mountains slide in from the sides.
+      tl.fromTo($("scape"), { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0);
+      tl.fromTo($("peak"), { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.25);
+      tl.fromTo($("peak"), { y: 0 }, { y: -30, duration: 6, ease: "none" }, 0.8);
+
+      // ---- Front plane: the artist and the foreground ground rise together.
+      tl.fromTo($("front"), { y: 260 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0.05);
+      tl.fromTo($("person"), { scale: 0.78, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.9, ease: "power3.out" }, 0.05);
+
+      // ---- Header: logos drop in, divider grows, PRESENTS opens out.
+      tl.fromTo($("ignis"), { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.25);
+      tl.fromTo($("divider"), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power3.out" }, 0.35);
+      tl.fromTo($("sterling"), { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.4);
+      tl.fromTo($("presents"), { opacity: 0, scaleX: 1.6 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.55);
+      tl.fromTo([$("rule-l"), $("rule-r")], { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0.7);
+      tl.fromTo("." + P + "-sq", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.7)", stagger: 0.12 }, 0.9);
+
+      // ---- Title: letters waterfall in, each with its own spin.
+      const L = gsap.utils.toArray("." + P + "-ltr");
+      L.forEach((el, i) => {
+        const at = 0.55 + i * 0.06;
+        const rot = i % 2 ? 14 : -12;
+        tl.fromTo(el, { y: 120, x: 0, rotation: rot * 0.6, scale: 0.2, opacity: 0 }, { y: 0, x: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }, at);
+      });
+      
+
+      // ---- Info column waterfall.
+      tl.fromTo("." + P + "-row", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.12 }, 2.1);
+      tl.fromTo($("line"), { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 2.35);
+      tl.fromTo("." + P + "-it", { x: -40, opacity: 0, filter: "blur(6px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out", stagger: 0.16 }, 2.55);
+      tl.fromTo("." + P + "-small", { y: 24, opacity: 0 }, { y: 0, opacity: 0.92, duration: 0.5, ease: "power3.out", stagger: 0.14 }, 3.25);
+      tl.fromTo($("icon"), { scale: 0, rotation: 120 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" }, 3.5);
+
+      // ---- The beat: the point. Psilosimon jabs toward the viewer and the title jolts on the same frame.
+      const B = 3.9;
+      tl.to($("person"), { scale: 1.09, duration: 0.16, ease: "power3.out" }, B);
+      tl.to($("person"), { scale: 1, duration: 0.7, ease: "back.out(1.6)" }, B + 0.16);
+      tl.to($("icon"), { rotation: 360, duration: 0.9, ease: "power3.inOut" }, B);
+      L.forEach((el, i) => {
+        tl.to(el, { y: -26, rotation: i % 2 ? 4 : -4, duration: 0.22, ease: "power2.out" }, B + i * 0.05);
+        tl.to(el, { y: 0, rotation: 0, duration: 0.42, ease: "back.out(2)" }, B + 0.22 + i * 0.05);
+      });
+
+      // ---- Seam exit: the card swipes left, still accelerating at the cut.
+      tl.to($("plane"), { x: -300, filter: "blur(14px)", duration: 0.46, ease: "power4.in" }, END - 0.46);
+      tl.to($("plane"), { opacity: 0, duration: 0.12, ease: "none" }, END - 0.12);
+
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>

@@ -1,6 +1,7 @@
 import json, re
-ROOT='/home/user/hyperframes/projects/psy-night-reel/'
-T='/tmp/claude-0/s/663400296177/scratchpad/tpl/'
+import os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
+T=ROOT+'tools/templates/'
 m=json.load(open(ROOT+'assets/layers/manifest.json'))
 def pos(v): return f"left: {v['x']}px; top: {v['y']}px; width: {v['w']}px; height: {v['h']}px"
 sh=m['shared']
@@ -68,7 +69,7 @@ for P,c in cfg.items():
     open(ROOT+f'compositions/{P}.html','w').write(out)
 # index
 idx=open(T+'index.html').read()
-paths=open('/tmp/claude-0/s/663400296177/scratchpad/contours.txt').read().split('\n')
+paths=open(T+'contours.txt').read().split('\n')
 idx=idx.replace('%%CONTOURS_A%%',''.join(f'<path d="{d}"/>' for d in paths[::2]))
 idx=idx.replace('%%CONTOURS_B%%',''.join(f'<path d="{d}" transform="translate(0,35)"/>' for d in paths[1::2]))
 import random
